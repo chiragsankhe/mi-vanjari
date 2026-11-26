@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="mr"><head><meta charset="utf-8"><title>Launch square</title>
+<link rel="stylesheet" href="banners.css">
+<style>
+  .banner { width: 1080px; height: 1080px; }
+  .head { position: absolute; top: 70px; left: 64px; right: 64px; display: flex; justify-content: space-between; align-items: center; }
+  .head .logo { width: 84px; height: 84px; font-size: 40px; }
+  .head .brand-name { font-size: 36px; }
+  .head .brand-sub { font-size: 20px; }
+  .head .url-pill { padding: 12px 24px; font-size: 24px; }
+  .hero { position: absolute; top: 200px; left: 64px; width: 560px; }
+  .hero .eyebrow { font-size: 22px; }
+  .hero h1 { font-size: 80px; margin-top: 16px; white-space: nowrap; }
+  .hero p.sub { margin-top: 22px; font-size: 29px; line-height: 1.4; font-weight: 500; color: #3d352e; }
+  .hero p.tag { margin-top: 18px; font-family: var(--serif); font-weight: 700; font-size: 30px; color: var(--primary-dark); }
+  .ph { position: absolute; top: 196px; right: 70px; width: 330px; height: 450px; }
+  .ribbon { position: absolute; right: 40px; top: 600px; background: var(--leaf); color: #fff; font-weight: 700; font-size: 21px; padding: 10px 20px; border-radius: 14px; display: flex; gap: 10px; align-items: center; box-shadow: 0 10px 24px rgba(47,106,81,.3); }
+  .grid { position: absolute; left: 64px; right: 64px; top: 694px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+  .feat { padding: 14px 14px; gap: 12px; border-radius: 18px; }
+  .feat .ic { width: 50px; height: 50px; font-size: 27px; border-radius: 14px; }
+  .feat b { font-size: 23px; }
+  .feat small { font-size: 16px; }
+  .band { position: absolute; left: 0; right: 0; bottom: 0; height: 172px; display: flex; align-items: center; justify-content: space-between; padding: 0 64px; }
+  .band .offer { font-size: 25px; line-height: 1.35; font-weight: 500; }
+  .band .offer strong { font-weight: 800; color: var(--gold-light); }
+  .band .free-tag { font-size: 18px; padding: 4px 12px; margin-bottom: 8px; }
+  .band .site { text-align: right; }
+  .band .site small { display: block; font-size: 19px; opacity: .85; font-weight: 500; }
+  .band .site b { font-size: 44px; font-weight: 800; letter-spacing: .01em; }
+</style></head>
+<body>
+<div class="banner">
+  <div class="lattice"></div>
+  <div class="glow" style="width:520px;height:520px;right:-120px;top:120px;background:radial-gradient(circle,#f8d9b8 0%,transparent 70%)"></div>
+  <div class="toran"></div>
+
+  <div class="head">
+    <div class="brand">
+      <div class="logo"><span>मि</span></div>
+      <div><div class="brand-name">मी वंजारी</div><div class="brand-sub">वंजारी समाज · पालघर</div></div>
+    </div>
+    <div class="url-pill"><svg class="i" data-i="globe"></svg>mivanjari.com</div>
+  </div>
+
+  <div class="hero">
+    <div class="eyebrow">शुभारंभ · Launch</div>
+    <h1 class="h-display">मी वंजारी<br><span class="accent">आता ऑनलाइन!</span></h1>
+    <p class="sub">पालघर जिल्ह्यातील वंजारी समाजाचं स्वतःचं डिजिटल घर — नाती, सेवा आणि व्यवसाय एकाच ठिकाणी.</p>
+    <p class="tag">आपली माणसं, आपलं जग</p>
+  </div>
+
+  <div class="photo arch frame-gold ph"><img src="../../../frontend/public/img/services/home-matrimonial.webp" style="object-position:58% 50%"></div>
+  <div class="ribbon"><svg class="i" data-i="shield"></svg>पडताळलेली प्रोफाइल्स</div>
+
+  <div class="grid">
+    <div class="feat"><div class="ic"><svg class="i" data-i="heart"></svg></div><div><b>शुभविवाह</b><small>Matrimony</small></div></div>
+    <div class="feat"><div class="ic"><svg class="i" data-i="hall"></svg></div><div><b>लग्न सेवा</b><small>Wedding services</small></div></div>
+    <div class="feat"><div class="ic"><svg class="i" data-i="store"></svg></div><div><b>व्यवसाय</b><small>Business directory</small></div></div>
+    <div class="feat"><div class="ic"><svg class="i" data-i="trophy"></svg></div><div><b>मानाचे तारे</b><small>Achievers</small></div></div>
+    <div class="feat"><div class="ic"><svg class="i" data-i="moon"></svg></div><div><b>राशी व कुंडली</b><small>Kundali · Muhurat</small></div></div>
+    <div class="feat"><div class="ic"><svg class="i" data-i="book"></svg></div><div><b>आपला इतिहास</b><small>History &amp; film</small></div></div>
+    <div class="feat"><div class="ic"><svg class="i" data-i="chat"></svg></div><div><b>सुरक्षित चॅट</b><small>Private chat</small></div></div>
+    <div class="feat"><div class="ic"><svg class="i" data-i="users"></svg></div><div><b>समाज</b><small>Updates · Members</small></div></div>
+  </div>
+
+  <div class="band">
+    <div class="offer">
+      <span class="free-tag">मोफत · FREE</span><br>
+      शुभविवाह <strong>31 डिसेंबर 2026 पर्यंत मोफत</strong><br>
+      1 जानेवारी 2027 पासून फक्त <strong>₹501 / वर्ष</strong>
+    </div>
+    <div class="site"><small>आजच सामील व्हा</small><b>mivanjari.com</b></div>
+  </div>
+</div>
+<script src="icons.js"></script>
+</body></html>

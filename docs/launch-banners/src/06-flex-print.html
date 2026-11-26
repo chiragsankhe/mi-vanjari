@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="mr"><head><meta charset="utf-8"><title>Flex banner</title>
+<link rel="stylesheet" href="banners.css">
+<style>
+  .banner { width: 2400px; height: 800px; }
+  .toran { height: 48px; }
+  .toran::after { height: 38px; background:
+    conic-gradient(from -45deg at 50% 100%, var(--gold) 90deg, transparent 0) 0 0 / 76px 38px repeat-x,
+    conic-gradient(from -45deg at 50% 100%, var(--primary) 90deg, transparent 0) 38px 0 / 76px 38px repeat-x; }
+  .biglogo { position: absolute; left: 110px; top: 170px; width: 270px; height: 270px; font-size: 130px; }
+  .biglogo::before { border-width: 4px; }
+  .biglogo::after { border-width: 2px; }
+  .under { position: absolute; left: 70px; width: 350px; top: 470px; text-align: center; }
+  .under b { font-family: var(--serif); font-size: 44px; font-weight: 800; display: block; }
+  .under span { font-size: 24px; color: var(--muted); font-weight: 600; }
+  .mid { position: absolute; left: 480px; top: 92px; width: 1330px; }
+  .mid .eyebrow { font-size: 30px; }
+  .mid h1 { font-size: 112px; white-space: nowrap; margin-top: 22px; line-height: 1.1; }
+  .mid .tag { font-family: var(--serif); font-size: 46px; font-weight: 700; color: var(--primary-dark); margin-top: 8px; }
+  .grid { position: absolute; left: 480px; top: 420px; width: 1330px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+  .feat { height: 92px; padding: 0 16px; gap: 14px; border-radius: 20px; }
+  .feat .ic { width: 56px; height: 56px; font-size: 30px; }
+  .feat b { font-size: 28px; }
+  .feat small { font-size: 18px; }
+  .arch-ph { position: absolute; left: 1900px; top: 84px; width: 400px; height: 540px; }
+  .band { position: absolute; left: 0; right: 0; bottom: 0; height: 128px; display: flex; align-items: center; justify-content: space-between; padding: 0 110px; }
+  .band .offer { display: flex; align-items: center; gap: 26px; font-size: 36px; font-weight: 500; }
+  .band .offer strong { color: var(--gold-light); font-weight: 800; }
+  .band .free-tag { font-size: 26px; padding: 6px 16px; }
+  .band .sep { width: 2px; height: 60px; background: rgba(255,255,255,.3); }
+  .band .site { font-size: 66px; font-weight: 800; display: flex; align-items: center; gap: 18px; }
+  .band .site svg { font-size: 50px; color: var(--gold-light); }
+</style></head>
+<body>
+<div class="banner">
+  <div class="lattice"></div>
+  <div class="glow" style="width:900px;height:900px;right:-200px;top:-200px;background:radial-gradient(circle,#f8d9b8 0%,transparent 68%)"></div>
+  <div class="toran"></div>
+
+  <div class="logo biglogo"><span>मि</span></div>
+  <div class="under"><b>मी वंजारी</b><span>वंजारी समाज · पालघर</span></div>
+
+  <div class="mid">
+    <div class="eyebrow">शुभारंभ · जोडूया नाती, जपूया आपली माती</div>
+    <h1 class="h-display">मी वंजारी <span class="accent">आता ऑनलाइन!</span></h1>
+    <div class="tag">आपली माणसं, आपलं जग</div>
+  </div>
+
+  <div class="grid">
+    <div class="feat"><div class="ic"><svg class="i" data-i="heart"></svg></div><div><b>शुभविवाह</b><small>पडताळलेली स्थळं</small></div></div>
+    <div class="feat"><div class="ic"><svg class="i" data-i="hall"></svg></div><div><b>लग्न सेवा</b><small>हॉल, केटरिंग, फोटो</small></div></div>
+    <div class="feat"><div class="ic"><svg class="i" data-i="store"></svg></div><div><b>व्यवसाय</b><small>समाजाची निर्देशिका</small></div></div>
+    <div class="feat"><div class="ic"><svg class="i" data-i="trophy"></svg></div><div><b>मानाचे तारे</b><small>गुणवंतांचा गौरव</small></div></div>
+    <div class="feat"><div class="ic"><svg class="i" data-i="moon"></svg></div><div><b>राशी व कुंडली</b><small>गुण मिलन, मुहूर्त</small></div></div>
+    <div class="feat"><div class="ic"><svg class="i" data-i="book"></svg></div><div><b>आपला इतिहास</b><small>आपली गाथा</small></div></div>
+    <div class="feat"><div class="ic"><svg class="i" data-i="chat"></svg></div><div><b>सुरक्षित चॅट</b><small>गोपनीयतेसह</small></div></div>
+    <div class="feat"><div class="ic"><svg class="i" data-i="users"></svg></div><div><b>समाज</b><small>अपडेट्स, सदस्य</small></div></div>
+  </div>
+
+  <div class="photo arch frame-gold arch-ph"><img src="../../../frontend/public/img/services/home-matrimonial.webp" style="object-position:58% 50%"></div>
+
+  <div class="band">
+    <div class="offer">
+      <span class="free-tag">मोफत</span>
+      <span>शुभविवाह <strong>31 डिसेंबर 2026 पर्यंत मोफत</strong></span>
+      <span class="sep"></span>
+      <span>1 जानेवारी 2027 पासून <strong>₹501 / वर्ष</strong></span>
+    </div>
+    <div class="site"><svg class="i" data-i="globe"></svg>mivanjari.com</div>
+  </div>
+</div>
+<script src="icons.js"></script>
+</body></html>

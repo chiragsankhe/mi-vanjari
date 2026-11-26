@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="mr"><head><meta charset="utf-8"><title>Matrimony</title>
+<link rel="stylesheet" href="banners.css">
+<style>
+  .banner { width: 1080px; height: 1350px; }
+  .hero-ph { position: absolute; left: 0; right: 0; top: 0; height: 640px; }
+  .hero-ph img { width: 100%; height: 100%; object-fit: cover; object-position: 55% 45%; }
+  .hero-ph::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(36,29,24,.72) 0%, rgba(36,29,24,.25) 22%, rgba(36,29,24,0) 34%, rgba(36,29,24,0) 45%, rgba(253,246,236,.75) 82%, var(--ivory) 100%); }
+  .top { position: absolute; top: 64px; left: 60px; right: 60px; display: flex; justify-content: space-between; align-items: center; color: #fff; z-index: 2; }
+  .top .logo { width: 74px; height: 74px; font-size: 36px; }
+  .top .brand-name { font-size: 32px; color: #fff; }
+  .top .brand-sub { font-size: 19px; color: rgba(255,255,255,.85); }
+  .top .url-pill { padding: 10px 20px; font-size: 22px; border: 0; }
+  .launch { position: absolute; top: 172px; right: 60px; z-index: 2; background: var(--gold); color: var(--night); font-weight: 800; font-size: 22px; padding: 8px 18px; border-radius: 12px; }
+  .title { position: absolute; top: 540px; left: 60px; right: 60px; }
+  .title .eyebrow { font-size: 24px; }
+  .title h1 { font-size: 88px; margin-top: 4px; }
+  .title p { font-size: 30px; font-weight: 500; color: #3d352e; margin-top: 6px; }
+  .list { position: absolute; top: 790px; left: 60px; right: 60px; display: grid; grid-template-columns: 1fr 1fr; gap: 12px 16px; }
+  .li { display: flex; gap: 14px; align-items: center; background: #fff; border: 1.5px solid var(--line); border-radius: 18px; padding: 14px 16px; }
+  .li .ic { width: 50px; height: 50px; border-radius: 14px; display: grid; place-items: center; font-size: 27px; background: var(--primary-soft); color: var(--primary); flex: none; }
+  .li.g .ic { background: var(--leaf-soft); color: var(--leaf); }
+  .li b { display: block; font-size: 23px; font-weight: 700; line-height: 1.15; }
+  .li small { display: block; font-size: 17px; color: var(--muted); font-weight: 500; line-height: 1.25; }
+  .price { position: absolute; left: 60px; right: 60px; top: 1100px; height: 140px; display: grid; grid-template-columns: 1fr 1fr; border-radius: 26px; overflow: hidden; box-shadow: 0 18px 40px rgba(158,46,15,.18); }
+  .price > div { padding: 0 30px; display: flex; flex-direction: column; justify-content: center; }
+  .price .l { background: var(--gold-soft); border: 2px solid var(--gold-light); border-right: 0; border-radius: 26px 0 0 26px; }
+  .price .l small, .price .r small { font-size: 20px; font-weight: 600; }
+  .price .l small { color: var(--muted); }
+  .price .l b { font-size: 54px; font-weight: 800; color: var(--leaf); line-height: 1.05; }
+  .price .l span { font-size: 20px; color: var(--primary-dark); font-weight: 700; }
+  .price .r { background: var(--primary-dark); color: #fff; }
+  .price .r small { opacity: .85; }
+  .price .r b { font-size: 54px; font-weight: 800; line-height: 1.05; color: var(--gold-light); }
+  .price .r b em { font-style: normal; font-size: 26px; color: #fff; font-weight: 600; }
+  .price .r span { font-size: 18px; opacity: .85; }
+  .band { position: absolute; left: 0; right: 0; bottom: 0; height: 84px; display: flex; align-items: center; justify-content: space-between; padding: 0 60px; }
+  .band span { font-size: 25px; font-weight: 600; display: flex; align-items: center; gap: 10px; }
+  .band b { font-size: 38px; font-weight: 800; }
+</style></head>
+<body>
+<div class="banner">
+  <div class="lattice"></div>
+  <div class="hero-ph"><img src="../../../frontend/public/img/services/home-matrimonial.webp"></div>
+
+  <div class="top">
+    <div class="brand">
+      <div class="logo"><span>मि</span></div>
+      <div><div class="brand-name">मी वंजारी</div><div class="brand-sub">शुभविवाह · Matrimony</div></div>
+    </div>
+    <div class="url-pill">mivanjari.com</div>
+  </div>
+  <div class="launch">नवीन · आता ऑनलाइन</div>
+
+  <div class="title">
+    <div class="eyebrow">अर्थपूर्ण नात्यांसाठी</div>
+    <h1 class="h-display">शोधा तुमचा <span class="accent">जीवनसाथी</span></h1>
+    <p>आपल्याच समाजात — विश्वासाने, गोपनीयतेसह.</p>
+  </div>
+
+  <div class="list">
+    <div class="li g"><div class="ic"><svg class="i" data-i="checkc"></svg></div><div><b>पडताळलेली प्रोफाइल्स</b><small>हिरवी टिक = पडताळलेला सदस्य</small></div></div>
+    <div class="li"><div class="ic"><svg class="i" data-i="eye"></svg></div><div><b>खाजगी प्रोफाइल</b><small>फोटो धूसर — विनंती स्वीकारल्यावरच</small></div></div>
+    <div class="li"><div class="ic"><svg class="i" data-i="phone"></svg></div><div><b>फोन नंबर लपलेला</b><small>तुम्ही परवानगी दिल्यावरच दिसतो</small></div></div>
+    <div class="li"><div class="ic"><svg class="i" data-i="moon"></svg></div><div><b>कुंडली गुण मिलन</b><small>36 गुण — एका क्लिकवर</small></div></div>
+    <div class="li"><div class="ic"><svg class="i" data-i="percent"></svg></div><div><b>मॅच %</b><small>तुमच्या अपेक्षा + गुण मिलन</small></div></div>
+    <div class="li"><div class="ic"><svg class="i" data-i="chat"></svg></div><div><b>सुरक्षित चॅट</b><small>फॉलो स्वीकारल्यावरच संवाद</small></div></div>
+  </div>
+
+  <div class="price">
+    <div class="l"><small>31 डिसेंबर 2026 पर्यंत</small><b>मोफत</b><span>आत्ताच प्रोफाइल बनवा</span></div>
+    <div class="r"><small>1 जानेवारी 2027 पासून</small><b>₹501 <em>/ वर्ष</em></b><span>लवकर भरा — वर्ष 1 जानेवारीपासूनच</span></div>
+  </div>
+
+  <div class="band">
+    <span><svg class="i" data-i="key"></svg>पासवर्ड नको — ईमेल कोडने लॉग इन</span>
+    <b>mivanjari.com</b>
+  </div>
+</div>
+<script src="icons.js"></script>
+</body></html>

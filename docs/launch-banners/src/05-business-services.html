@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="mr"><head><meta charset="utf-8"><title>Business and services</title>
+<link rel="stylesheet" href="banners.css">
+<style>
+  .banner { width: 1080px; height: 1350px; }
+  .wrap { position: absolute; left: 60px; right: 60px; }
+  .head { top: 70px; display: flex; justify-content: space-between; align-items: center; }
+  .head .logo { width: 78px; height: 78px; font-size: 37px; }
+  .head .brand-name { font-size: 34px; }
+  .head .brand-sub { font-size: 19px; }
+  .head .url-pill { padding: 10px 22px; font-size: 23px; }
+  .title { top: 190px; }
+  .title .eyebrow { font-size: 24px; }
+  .title h1 { font-size: 72px; margin-top: 6px; }
+  .title p { font-size: 28px; font-weight: 500; color: #3d352e; margin-top: 12px; line-height: 1.4; }
+  .tiles { top: 520px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+  .tile { position: relative; height: 270px; border-radius: 22px; overflow: hidden; box-shadow: 0 14px 30px rgba(72,42,20,.16); }
+  .tile img { width: 100%; height: 100%; object-fit: cover; }
+  .tile span { position: absolute; left: 0; right: 0; bottom: 0; padding: 40px 14px 14px; background: linear-gradient(180deg, transparent, rgba(36,29,24,.85)); color: #fff; font-weight: 700; font-size: 22px; line-height: 1.2; }
+  .cats { top: 820px; display: flex; flex-wrap: wrap; gap: 10px; }
+  .cats .chip { font-size: 21px; padding: 7px 16px; }
+  .cats .chip.more { background: var(--primary-soft); border-color: var(--primary-light, #f0a07a); color: var(--primary-dark); }
+  .perks { top: 958px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+  .perk { background: #fff; border: 1.5px solid var(--line); border-radius: 18px; padding: 16px 14px; display: flex; gap: 12px; align-items: center; }
+  .perk .ic { width: 46px; height: 46px; border-radius: 13px; display: grid; place-items: center; font-size: 25px; background: var(--gold-soft); color: #a77a06; flex: none; }
+  .perk b { font-size: 20px; font-weight: 700; line-height: 1.2; }
+  .cta { top: 1078px; height: 160px; border-radius: 26px; background: var(--leaf); color: #fff; display: flex; align-items: center; justify-content: space-between; padding: 0 36px; box-shadow: 0 18px 40px rgba(47,106,81,.25); overflow: hidden; }
+  .cta .free-tag { font-size: 18px; padding: 3px 12px; }
+  .cta h3 { font-family: var(--serif); font-size: 46px; font-weight: 800; line-height: 1.15; margin-top: 6px; }
+  .cta p { font-size: 21px; opacity: .9; font-weight: 500; }
+  .cta .badge { flex: none; width: 128px; height: 128px; border-radius: 50%; border: 3px dashed rgba(255,255,255,.55); display: grid; place-items: center; text-align: center; font-weight: 800; line-height: 1.05; }
+  .cta .badge b { display: block; font-size: 44px; color: var(--gold-light); }
+  .cta .badge small { font-size: 18px; font-weight: 600; }
+  .band { position: absolute; left: 0; right: 0; bottom: 0; height: 88px; display: flex; align-items: center; justify-content: space-between; padding: 0 60px; }
+  .band span { font-size: 24px; font-weight: 600; }
+  .band b { font-size: 40px; font-weight: 800; }
+</style></head>
+<body>
+<div class="banner">
+  <div class="lattice"></div>
+  <div class="glow" style="width:600px;height:600px;left:-200px;top:120px;background:radial-gradient(circle,#f8d9b8 0%,transparent 70%)"></div>
+  <div class="toran"></div>
+
+  <div class="wrap head">
+    <div class="brand">
+      <div class="logo"><span>मि</span></div>
+      <div><div class="brand-name">मी वंजारी</div><div class="brand-sub">व्यवसाय · लग्न सेवा</div></div>
+    </div>
+    <div class="url-pill"><svg class="i" data-i="globe"></svg>mivanjari.com</div>
+  </div>
+
+  <div class="wrap title">
+    <div class="eyebrow">एक समाज, अनेक संधी</div>
+    <h1 class="h-display">तुमचा व्यवसाय,<br><span class="accent">आपल्या समाजासमोर</span></h1>
+    <p>लग्नासाठी खात्रीशीर सेवा शोधा — आणि तुमचा व्यवसाय किंवा सेवा समाजापर्यंत पोहोचवा.</p>
+  </div>
+
+  <div class="wrap tiles">
+    <div class="tile"><img src="../../../frontend/public/img/services/wedding-halls.webp"><span>मंगल कार्यालय</span></div>
+    <div class="tile"><img src="../../../frontend/public/img/services/catering.webp"><span>केटरिंग</span></div>
+    <div class="tile"><img src="../../../frontend/public/img/services/photography.webp"><span>फोटो व व्हिडिओ</span></div>
+    <div class="tile"><img src="../../../frontend/public/img/services/decoration.webp"><span>सजावट व मंडप</span></div>
+  </div>
+
+  <div class="wrap cats">
+    <span class="chip">डीजे व संगीत</span>
+    <span class="chip">पंडित व विधी</span>
+    <span class="chip">मेकअप व ब्युटी</span>
+    <span class="chip">कपडे व दागिने</span>
+    <span class="chip">पत्रिका छपाई</span>
+    <span class="chip">वाहतूक</span>
+    <span class="chip">वेडिंग प्लॅनिंग</span>
+    <span class="chip more"><svg class="i" data-i="store"></svg>+ समाजातील सर्व व्यवसाय</span>
+  </div>
+
+  <div class="wrap perks">
+    <div class="perk"><div class="ic"><svg class="i" data-i="camera"></svg></div><b>फोटो गॅलरी</b></div>
+    <div class="perk"><div class="ic"><svg class="i" data-i="pin"></svg></div><b>Google Maps लोकेशन</b></div>
+    <div class="perk"><div class="ic"><svg class="i" data-i="gift"></svg></div><b>पॅकेजेस व कॉम्बो</b></div>
+    <div class="perk"><div class="ic"><svg class="i" data-i="star"></svg></div><b>रिव्ह्यू व रेटिंग</b></div>
+  </div>
+
+  <div class="wrap cta">
+    <div>
+      <span class="free-tag">नोंदणी मोफत</span>
+      <h3>तुमची सेवा आजच नोंदवा</h3>
+      <p>ॲडमिन पडताळणीनंतर 48 तासांत लाइव्ह</p>
+    </div>
+    <div class="badge"><div><b>₹0</b><small>नोंदणी शुल्क</small></div></div>
+  </div>
+
+  <div class="band">
+    <span>“List your business / service” वर क्लिक करा</span>
+    <b>mivanjari.com</b>
+  </div>
+</div>
+<script src="icons.js"></script>
+</body></html>
