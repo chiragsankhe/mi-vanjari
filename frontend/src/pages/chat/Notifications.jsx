@@ -16,6 +16,9 @@ const ICONS = {
   LISTING_REJECTED: ['info', 'bg-primary-soft text-primary'],
   ACHIEVEMENT_VERIFIED: ['star', 'bg-gold-soft text-[#9c7000]'],
   POST_LIKED: ['heart', 'bg-primary-soft text-primary'],
+  MATCH_REQUEST: ['heart', 'bg-primary-soft text-primary'],
+  MATCH_UPDATE: ['heart', 'bg-primary-soft text-primary'],
+  STORY_UPDATE: ['star', 'bg-gold-soft text-[#9c7000]'],
   SYSTEM: ['bell', 'bg-sand text-muted'],
 };
 

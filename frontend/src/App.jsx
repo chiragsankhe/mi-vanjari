@@ -38,6 +38,8 @@ const EditProfile = lazyPage(() => import('./pages/profile/EditProfile'));
 const Settings = lazyPage(() => import('./pages/profile/Settings'));
 const AdminLogin = lazyPage(() => import('./pages/admin/AdminLogin'));
 const Admin = lazyPage(() => import('./pages/admin/Admin'));
+const StoryPage = lazyPage(() => import('./pages/stories/StoryPage'));
+const MyStory = lazyPage(() => import('./pages/profile/MyStory'));
 const Info = lazyPage(() => import('./pages/misc/Info'));
 const NotFound = lazyPage(() => import('./pages/misc/NotFound'));
 
@@ -145,6 +147,7 @@ export default function App() {
           <Route path="achievers" element={<Achievers />} />
           <Route path="astrology" element={<Astrology />} />
           <Route path="info/:page" element={<Info />} />
+          <Route path="stories/:id" element={<StoryPage />} />
 
           <Route element={<RequireAuth allowNoProfile />}>
             <Route path="onboarding" element={<Onboarding />} />
@@ -159,6 +162,7 @@ export default function App() {
             <Route path="notifications" element={<Notifications />} />
             <Route path="me" element={<MyProfile />} />
             <Route path="me/edit" element={<EditProfile />} />
+            <Route path="me/story" element={<MyStory />} />
             <Route path="settings" element={<Settings />} />
             <Route path="services/new" element={<ServiceForm />} />
             <Route path="services/edit/:id" element={<ServiceForm />} />

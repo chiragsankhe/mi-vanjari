@@ -1,5 +1,6 @@
 import { prisma } from '../../lib/prisma.js';
 import { deleteImage, saveImage } from '../../lib/storage.js';
+import { MAX_PHOTOS_PER_PROFILE } from '../../middleware/upload.js';
 import { computeBirthChart } from '../../services/astrology/engine.js';
 import { membershipStatus } from '../../services/membership.service.js';
 import { unreadCounts } from '../../services/notification.service.js';
@@ -21,6 +22,7 @@ export async function sessionUser(userId) {
     profile.showPhone = user.profile.showPhone;
     profile.phoneInDirectory = user.profile.phoneInDirectory;
     profile.isActive = user.profile.isActive;
+    profile.matrimonyStatus = user.profile.matrimonyStatus;
     profile.timeOfBirth = user.profile.timeOfBirth;
     profile.placeOfBirth = user.profile.placeOfBirth;
     profile.email = user.profile.email;
@@ -161,6 +163,9 @@ export async function addPhotos(userId, files) {
   if (!profile) throw ApiError.notFound('Create your profile first');
   if (!files?.length) throw ApiError.badRequest('Please choose at least one photo');
 
+  if (profile.photos.length + files.length > MAX_PHOTOS_PER_PROFILE) {
+    throw ApiError.badRequest(`You can have up to ${MAX_PHOTOS_PER_PROFILE} photos. Delete some to add more.`);
+  }
   let order = profile.photos.reduce((m, p) => Math.max(m, p.sortOrder), -1);
   for (const file of files) {
     const saved = await saveImage(file, 'profiles');

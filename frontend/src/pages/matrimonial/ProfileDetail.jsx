@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from 'react';
 import { Link, Navigate, useNavigate, useParams } from 'react-router-dom';
 import { toast } from 'sonner';
 import { RashiLink } from '../../components/common/RashiReport';
+import { MatchButton, MatchedNotice } from '../../components/match/MatchPanel';
 import { Paywall } from '../../components/membership/Paywall';
 import { FamilyContactsCard } from '../../components/profile/FamilyContactsCard';
 import { PhotoGallery } from '../../components/profile/PhotoGallery';
@@ -136,6 +137,9 @@ export default function ProfileDetail() {
   if (isLoading) return <PageLoader />;
   if (isError) return <div className="container-page py-10">{error?.response?.status === 404 ? <EmptyState icon="user" title="Profile not available">This member may have hidden or deleted their profile.</EmptyState> : <ErrorState error={error} onRetry={refetch} />}</div>;
 
+  // old links to matched (or paused) members: notice only — no details, contact info or request buttons
+  if (p.matchedNotice || p.unavailableNotice) return <MatchedNotice p={p} />;
+
   const photos = p.locked ? [{ url: p.photoUrl }] : p.photos?.length ? p.photos : [{ url: p.photoUrl }];
   const watermark = `${me?.profile?.fullName || 'Mi Vanjari'} · ${me?.phone?.slice(-4) || ''}`;
 
@@ -190,6 +194,7 @@ export default function ProfileDetail() {
             <MoreMenu profile={p} onBlocked={() => navigate('/matrimonial')} />
           </div>
           {!p.locked && <KundaliPanel userId={p.userId} />}
+          {!p.locked && p.isMatrimonial && !p.isSample && <MatchButton userId={p.userId} firstName={p.fullName?.split(' ')[0]} />}
         </div>
 
         {/* Right: details */}

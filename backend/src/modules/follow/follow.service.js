@@ -1,5 +1,6 @@
 import { prisma } from '../../lib/prisma.js';
 import { notify } from '../../services/notification.service.js';
+import { assertMatchmakingAllowed } from '../../services/lifecycle.service.js';
 import { getRelationship, followStatusOf } from '../../services/privacy.service.js';
 import { emitToUser } from '../../sockets/io.js';
 import { ApiError, pageResult, paginate } from '../../utils/http.js';
@@ -29,6 +30,9 @@ export async function follow(senderId, receiverId) {
   const rel = await getRelationship(senderId, receiverId);
   if (rel.blocked) throw ApiError.forbidden('You cannot follow this member');
   if (rel.outgoing && ['PENDING', 'ACCEPTED'].includes(rel.outgoing.status)) return { status: rel.outgoing.status, followId: rel.outgoing.id };
+
+  // New interest requests are closed for matched, engaged, married, paused and inactive matrimony profiles
+  assertMatchmakingAllowed(await prisma.profile.findUnique({ where: { userId: senderId }, select: { isMatrimonial: true, matrimonyStatus: true } }), target);
 
   const status = target.accountType === 'PUBLIC' ? 'ACCEPTED' : 'PENDING';
   // The receiver already follows the sender → this is a follow-back: both have chosen each other.

@@ -99,7 +99,51 @@ enum NotificationType {
   ACHIEVEMENT_VERIFIED
   POST_LIKED
   PROFILE_VIEW
+  MATCH_REQUEST // "We Found Our Match" confirmation asked / answered
+  MATCH_UPDATE // lifecycle changes: matched, engaged, married, admin correction
+  STORY_UPDATE // Wedding Story created, consent, approval
   SYSTEM
+}
+
+/// Where a member is in the matchmaking journey. Separate from the account (the login never changes).
+/// Only ACTIVE (and MATCH_CONFIRMATION_PENDING, which is derived from an open request) takes part in matchmaking.
+enum MatrimonyStatus {
+  ACTIVE
+  MATCH_CONFIRMATION_PENDING // derived in the API from an open MatchRequest; never stored
+  MATCHED
+  ENGAGED
+  MARRIED
+  PAUSED
+  INACTIVE
+}
+
+enum MatchRequestStatus {
+  PENDING
+  ACCEPTED
+  REJECTED
+  CANCELLED // withdrawn by the sender, or closed because someone matched with another member
+}
+
+enum MatchStage {
+  MATCHED
+  ENGAGED
+  MARRIED
+  CLOSED // reversed through an audited admin correction
+}
+
+enum StoryStatus {
+  AWAITING_CONSENT // private; both members must agree to publish
+  PENDING_REVIEW // both agreed; waiting for an admin
+  PUBLISHED
+  REJECTED
+  UNPUBLISHED // taken down by an admin or because a member withdrew consent
+}
+
+enum ConsentStatus {
+  PENDING
+  GRANTED
+  DECLINED
+  REVOKED
 }
 
 // ── 1. Identity & auth ───────────────────────────────────────────────────────
@@ -141,6 +185,7 @@ model User {
   viewsReceived    ProfileView[]     @relation("Viewed")
   reportsFiled     Report[]          @relation("Reporter")
   rashiRecords     RashiRecord[]
+  storyConsents    WeddingStoryConsent[]
 }
 
 model OtpCode {
@@ -238,6 +283,9 @@ model Profile {
   isVerified  Boolean     @default(false)
   /// sample content added from Admin → Settings (shown with a "Sample" tag; cannot be messaged or followed)
   isDemo      Boolean     @default(false)
+  /// matchmaking lifecycle (separate from isActive, which hides the whole profile from the community)
+  matrimonyStatus          MatrimonyStatus @default(ACTIVE)
+  matrimonyStatusChangedAt DateTime?
 
   // ── Matrimony details (all optional text unless noted; dropdown answers may be a typed "Other" value) ──
   createdBy        String? // who filled the profile: Self / Parent / Brother …
@@ -286,8 +334,14 @@ model Profile {
 
   photos ProfilePhoto[]
   familyContacts FamilyContact[]
+  matchRequestsSent     MatchRequest[]     @relation("MatchInitiator")
+  matchRequestsReceived MatchRequest[]     @relation("MatchReceiver")
+  matchesAsBride        MatchRelationship[] @relation("MatchBride")
+  matchesAsGroom        MatchRelationship[] @relation("MatchGroom")
+  storiesAsBride        WeddingStory[]      @relation("StoryBride")
+  storiesAsGroom        WeddingStory[]      @relation("StoryGroom")
 
-  @@index([isMatrimonial, isActive, gender])
+  @@index([isMatrimonial, isActive, matrimonyStatus, gender])
   @@index([currentCity])
   @@index([fullName])
 }
@@ -788,4 +842,148 @@ model AuditLog {
 
   @@index([createdAt])
   @@index([action, createdAt])
+}
+
+
+// ─────────────────────────────────────────────────────────────────────────────
+//  Matrimony lifecycle: "We Found Our Match" → matched couple → Wedding Story
+// ─────────────────────────────────────────────────────────────────────────────
+
+/// One member asks another to confirm "we found our match". The sender confirms by sending; the receiver
+/// confirms by accepting. Nobody can confirm for someone else (the API checks the logged-in user).
+model MatchRequest {
+  id                 String             @id @default(cuid())
+  initiatorProfileId String
+  receiverProfileId  String
+  initiatorUserId    String
+  receiverUserId     String
+  status             MatchRequestStatus @default(PENDING)
+  initiatorConfirmedAt DateTime         @default(now())
+  receiverConfirmedAt  DateTime?
+  respondedAt        DateTime?
+  closeReason        String? // why a request ended without being answered
+  createdAt          DateTime           @default(now())
+  updatedAt          DateTime           @updatedAt
+
+  initiator    Profile            @relation("MatchInitiator", fields: [initiatorProfileId], references: [id], onDelete: Cascade)
+  receiver     Profile            @relation("MatchReceiver", fields: [receiverProfileId], references: [id], onDelete: Cascade)
+  relationship MatchRelationship?
+
+  @@index([receiverUserId, status])
+  @@index([initiatorUserId, status])
+  @@index([status, createdAt])
+  // Extra rules written in the migration SQL (Prisma cannot express partial unique indexes):
+  //   one PENDING request per sender · no two PENDING requests for the same pair (either direction)
+}
+
+/// The permanent record that two members confirmed each other. A profile can be in only one open
+/// (stage <> CLOSED) relationship — enforced by partial unique indexes in the migration SQL.
+model MatchRelationship {
+  id             String     @id @default(cuid())
+  requestId      String     @unique
+  brideProfileId String
+  groomProfileId String
+  stage          MatchStage @default(MATCHED)
+  confirmedAt    DateTime   @default(now())
+  engagedAt      DateTime?
+  marriedAt      DateTime?
+  closedAt       DateTime?
+  closedReason   String?
+  closedById     String?
+  createdAt      DateTime   @default(now())
+  updatedAt      DateTime   @updatedAt
+
+  request MatchRequest @relation(fields: [requestId], references: [id], onDelete: Cascade)
+  bride   Profile      @relation("MatchBride", fields: [brideProfileId], references: [id], onDelete: Cascade)
+  groom   Profile      @relation("MatchGroom", fields: [groomProfileId], references: [id], onDelete: Cascade)
+  story   WeddingStory?
+
+  @@index([brideProfileId])
+  @@index([groomProfileId])
+  @@index([stage, confirmedAt])
+}
+
+/// One standard story per matched couple. Created privately and automatically; photos come from the
+/// members' existing profile photos (referenced, not copied) plus optional extras uploaded here.
+model WeddingStory {
+  id             String      @id @default(cuid())
+  relationshipId String      @unique
+  brideProfileId String
+  groomProfileId String
+  brideName      String
+  groomName      String
+  title          String      @default("We Found Our Match ❤️")
+  body           String? // the couple's own words
+  weddingDate    DateTime?   @db.Date
+  matchedAt      DateTime // match confirmation date
+  status         StoryStatus @default(AWAITING_CONSENT)
+  adminNote      String?
+  reviewedById   String?
+  reviewedAt     DateTime?
+  publishedAt    DateTime?
+  createdAt      DateTime    @default(now())
+  updatedAt      DateTime    @updatedAt
+
+  relationship MatchRelationship     @relation(fields: [relationshipId], references: [id], onDelete: Cascade)
+  bride        Profile               @relation("StoryBride", fields: [brideProfileId], references: [id], onDelete: Cascade)
+  groom        Profile               @relation("StoryGroom", fields: [groomProfileId], references: [id], onDelete: Cascade)
+  photos       WeddingStoryPhoto[]
+  consents     WeddingStoryConsent[]
+
+  @@index([status, publishedAt])
+}
+
+/// Optional extra photos (wedding, couple, celebration). The default images are the profile photos.
+model WeddingStoryPhoto {
+  id               String   @id @default(cuid())
+  storyId          String
+  uploadedByUserId String
+  kind             String   @default("OTHER") // COUPLE | WEDDING | OTHER
+  url              String
+  blurUrl          String
+  storageKey       String?
+  sortOrder        Int      @default(0)
+  createdAt        DateTime @default(now())
+
+  story WeddingStory @relation(fields: [storyId], references: [id], onDelete: Cascade)
+
+  @@index([storyId, sortOrder])
+}
+
+/// Each member decides separately whether their name, photos and story may be shown publicly.
+model WeddingStoryConsent {
+  id        String        @id @default(cuid())
+  storyId   String
+  userId    String
+  status    ConsentStatus @default(PENDING)
+  version   String // the wording the member agreed to (see CONSENT_VERSION)
+  decidedAt DateTime?
+  revokedAt DateTime?
+  createdAt DateTime      @default(now())
+  updatedAt DateTime      @updatedAt
+
+  story WeddingStory @relation(fields: [storyId], references: [id], onDelete: Cascade)
+  user  User         @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([storyId, userId])
+  @@index([userId])
+}
+
+/// Append-only history of every lifecycle change (members, system and admins).
+model LifecycleAudit {
+  id             String   @id @default(cuid())
+  actorId        String?
+  actorRole      String // USER | MODERATOR | ADMIN | SYSTEM
+  action         String // MATCH_REQUESTED, MATCH_ACCEPTED, STATUS_CHANGED, STORY_PUBLISHED, MATCH_REVERSED …
+  entityType     String // MATCH_REQUEST | MATCH | STORY | PROFILE
+  entityId       String
+  previousStatus String?
+  newStatus      String?
+  reason         String?
+  profileIds     String[] @default([])
+  userIds        String[] @default([])
+  createdAt      DateTime @default(now())
+
+  @@index([entityType, entityId, createdAt])
+  @@index([createdAt])
 }
