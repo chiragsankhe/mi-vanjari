@@ -8,6 +8,7 @@ import { saveImage, saveVideo } from '../../lib/storage.js';
 import { upload, videoUpload } from '../../middleware/upload.js';
 import { ApiError, h, pageResult, paginate } from '../../utils/http.js';
 import { adminGate, auditMutations } from './admin.guard.js';
+import lifecycle from './lifecycle.routes.js';
 import manage from './manage.routes.js';
 
 /** Admin panel API — every route requires role ADMIN (moderators get moderation routes). */
@@ -219,6 +220,7 @@ router.put(
 );
 
 // Users, payments, settings and the audit log live in manage.routes.js
+router.use('/lifecycle', lifecycle);
 router.use(manage);
 
 export default router;

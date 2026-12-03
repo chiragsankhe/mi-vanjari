@@ -29,8 +29,8 @@ if (env.storageDriver === 'cloudinary') {
 
 async function processImage(buffer, { maxSize = 1400 } = {}) {
   try {
-    // limitInputPixels: false → very large camera photos (100+ MP) are accepted; they are shrunk right away
-    const full = await sharp(buffer, { limitInputPixels: false })
+    // pixel cap (120 MP) blocks decompression-bomb images; normal camera photos are far below it
+    const full = await sharp(buffer, { limitInputPixels: 120_000_000 })
       .rotate() // respect EXIF orientation before metadata is dropped
       .resize({ width: maxSize, height: maxSize, fit: 'inside', withoutEnlargement: true })
       .webp({ quality: 82 })

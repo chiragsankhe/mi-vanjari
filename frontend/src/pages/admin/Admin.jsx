@@ -9,6 +9,7 @@ import { del, errorMessage, get, post, put } from '../../lib/api';
 import { formatINR, formatPhone, timeAgo } from '../../lib/utils';
 import { MediaPicker } from '../../components/history/MediaPicker';
 import { useAuth } from '../../store/auth';
+import { AdminLifecycle } from './AdminLifecycle';
 import { AdminPayments, RevenueCards } from './AdminPayments';
 import { AdminSecurity } from './AdminSecurity';
 import { AdminSettings } from './AdminSettings';
@@ -309,6 +310,7 @@ export default function Admin() {
     { value: 'achievements', label: 'Achievers' },
     { value: 'reports', label: 'Reports' },
     { value: 'users', label: 'Members' },
+    { value: 'lifecycle', label: '❤ Matrimony lifecycle' },
     ...(role === 'ADMIN'
       ? [
           { value: 'payments', label: '₹ Payments' },
@@ -333,6 +335,7 @@ export default function Admin() {
         {tab === 'achievements' && <AchievementsQueue />}
         {tab === 'reports' && <Reports />}
         {tab === 'users' && <AdminUsers />}
+        {tab === 'lifecycle' && <AdminLifecycle />}
         {tab === 'payments' && <AdminPayments />}
         {tab === 'settings' && <AdminSettings />}
         {tab === 'security' && <AdminSecurity />}

@@ -3,6 +3,7 @@ import { useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { Paywall } from '../../components/membership/Paywall';
 import { useMembershipCheckout } from '../../components/membership/useMembershipCheckout';
+import { StoriesCarousel } from '../../components/stories/StoriesCarousel';
 import { ProfileCard, ProfileCardSkeleton } from '../../components/profile/ProfileBits';
 import { EmptyState, ErrorState, Icon, LoadMoreSentinel, PageHeader, RangeSlider, Segment, Stagger, StaggerItem } from '../../components/ui';
 import { useDebounce, usePaged } from '../../hooks';
@@ -166,6 +167,11 @@ export default function Browse() {
           <Icon name="heart" size={16} /> Shortlist
         </Link>
       </PageHeader>
+
+      {/* Hero: approved Wedding Stories of couples who found their match (live, any number of couples) */}
+      <div className="border-b border-line bg-[#fbf7f1] py-8">
+        <StoriesCarousel variant="browse" />
+      </div>
 
       {!hasAccess ? (
         <div className="bg-[#fbf7f1] px-4 py-10 md:py-14">

@@ -13,7 +13,7 @@ export function errorHandler(err, req, res, _next) {
   let error = err;
 
   if (err instanceof multer.MulterError) {
-    error = ApiError.badRequest(err.code === 'LIMIT_FILE_SIZE' ? 'This file is too large to upload (videos: up to 300 MB)' : err.message);
+    error = ApiError.badRequest(err.code === 'LIMIT_FILE_SIZE' ? 'This file is too large (photos: up to 15 MB each, videos: up to 300 MB)' : err.code === 'LIMIT_FILE_COUNT' ? 'Too many files at once (up to 10 photos)' : err.message);
   } else if (err instanceof Prisma.PrismaClientKnownRequestError) {
     if (err.code === 'P2002') error = ApiError.conflict('This record already exists');
     else if (err.code === 'P2025') error = ApiError.notFound('Record not found');

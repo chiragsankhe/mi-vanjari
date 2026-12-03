@@ -10,6 +10,7 @@ import {
   toProfileDetail,
 } from '../../services/privacy.service.js';
 import { ApiError, pageResult, paginate } from '../../utils/http.js';
+import { AVAILABLE_FOR_MATCHMAKING, MATCHED_HEADLINE, MATCHED_MESSAGE, assertMatchmakingAllowed, isPartnered } from '../../services/lifecycle.service.js';
 import { hasMatrimonyAccess, listedOwnerFilter, membershipStatus } from '../../services/membership.service.js';
 
 const EDUCATION_KEYWORDS = {
@@ -95,6 +96,7 @@ export async function browse(viewerId, q) {
   const where = {
     isMatrimonial: true,
     isActive: true,
+    ...AVAILABLE_FOR_MATCHMAKING, // matched, engaged, married, paused and inactive members never appear
     userId: { notIn: [viewerId, ...blocked] },
     user: { isBanned: false, ...(await listedOwnerFilter()) },
     ...(gender && { gender }),
@@ -119,7 +121,7 @@ export async function browse(viewerId, q) {
 /** Public showcase for the landing page — only public, verified, matrimonial profiles. */
 export async function featured(viewerId) {
   const rows = await prisma.profile.findMany({
-    where: { isMatrimonial: true, isActive: true, maritalStatus: { not: 'MARRIED' }, accountType: 'PUBLIC', isVerified: true, profilePhotoUrl: { not: null }, user: { isBanned: false, ...(await listedOwnerFilter()) } },
+    where: { isMatrimonial: true, isActive: true, ...AVAILABLE_FOR_MATCHMAKING, maritalStatus: { not: 'MARRIED' }, accountType: 'PUBLIC', isVerified: true, profilePhotoUrl: { not: null }, user: { isBanned: false, ...(await listedOwnerFilter()) } },
     orderBy: { updatedAt: 'desc' },
     take: 6,
   });
@@ -135,6 +137,13 @@ export async function detail(viewer, targetUserId, rel) {
     include: { profile: { include: { photos: { orderBy: { sortOrder: 'asc' } }, familyContacts: { orderBy: { sortOrder: 'asc' } } } } },
   });
   if (!user?.profile || user.isBanned || (!user.profile.isActive && !rel.isSelf)) throw ApiError.notFound('Profile not available');
+
+  // Old links to a matched profile: show the notice only — no details, contact info or request buttons.
+  const status = user.profile.matrimonyStatus;
+  if (!rel.isSelf && user.profile.isMatrimonial && status !== 'ACTIVE') {
+    if (isPartnered(status)) return { userId: targetUserId, matchedNotice: true, matrimonyStatus: status, headline: MATCHED_HEADLINE, message: MATCHED_MESSAGE };
+    if (!rel.connected) return { userId: targetUserId, unavailableNotice: true, matrimonyStatus: status, headline: 'Not available right now', message: 'This member has paused matchmaking.' };
+  }
 
   const viewerProfile = viewerId && !rel.isSelf ? await prisma.profile.findUnique({ where: { userId: viewerId } }) : null;
   const guna = viewerProfile ? gunaFor(viewerProfile, user.profile) : null;
@@ -179,6 +188,7 @@ export async function kundali(viewerId, targetUserId, rel) {
     prisma.profile.findUnique({ where: { userId: targetUserId } }),
   ]);
   if (!me || !them) throw ApiError.notFound('Profile not found');
+  assertMatchmakingAllowed(me, them);
   if (!canViewFull(them, rel)) throw ApiError.forbidden('Follow this profile to view Kundali compatibility', 'FOLLOW_REQUIRED');
   if (!me.rashi || !me.nakshatra) throw ApiError.badRequest('Add your date and time of birth in your profile to see Kundali matching', 'BIRTH_DETAILS_REQUIRED');
   if (!them.rashi || !them.nakshatra) throw ApiError.badRequest('This member has not added birth details yet');
@@ -196,13 +206,16 @@ export async function toggleShortlist(userId, targetUserId) {
     await prisma.shortlist.delete({ where: key });
     return { shortlisted: false };
   }
+  // saving someone is a new matchmaking action
+  const [me, them] = await Promise.all([prisma.profile.findUnique({ where: { userId } }), prisma.profile.findUnique({ where: { userId: targetUserId } })]);
+  assertMatchmakingAllowed(me, them);
   await prisma.shortlist.create({ data: { userId, targetUserId } });
   return { shortlisted: true };
 }
 
 export async function shortlist(userId, q) {
   const { page, limit, skip, take } = paginate(q);
-  const where = { userId, target: { profile: { isActive: true } } };
+  const where = { userId, target: { profile: { isActive: true, ...AVAILABLE_FOR_MATCHMAKING } } };
   const [rows, total] = await Promise.all([
     prisma.shortlist.findMany({ where, orderBy: { createdAt: 'desc' }, skip, take, include: { target: { include: { profile: true } } } }),
     prisma.shortlist.count({ where }),
@@ -241,8 +254,9 @@ export async function familyContactRequested(viewerId, targetUserId) {
 /** Ask a member to add family contact numbers (one request per viewer per week). */
 export async function requestFamilyContact(viewerId, targetUserId) {
   if (viewerId === targetUserId) throw ApiError.badRequest('This is your own profile');
-  const target = await prisma.profile.findUnique({ where: { userId: targetUserId }, select: { isActive: true, isDemo: true, _count: { select: { familyContacts: true } } } });
+  const target = await prisma.profile.findUnique({ where: { userId: targetUserId }, select: { isActive: true, isDemo: true, isMatrimonial: true, matrimonyStatus: true, _count: { select: { familyContacts: true } } } });
   if (!target?.isActive) throw ApiError.notFound('Profile not available');
+  assertMatchmakingAllowed(await prisma.profile.findUnique({ where: { userId: viewerId }, select: { isMatrimonial: true, matrimonyStatus: true } }), target);
   if (target.isDemo) throw ApiError.forbidden('This is a sample profile, shown to illustrate the site. It is not a real member.', 'SAMPLE_PROFILE');
   if (target._count.familyContacts) throw ApiError.badRequest('This member has already added family contacts');
   if (await familyContactRequested(viewerId, targetUserId)) return { requested: true, already: true };

@@ -8,6 +8,7 @@ import { get } from '../lib/api';
 import { cn, formatINR } from '../lib/utils';
 import { useAuth } from '../store/auth';
 import { useUI } from '../store/ui';
+import { StoriesCarousel } from '../components/stories/StoriesCarousel';
 import CategoryTile from './services/CategoryTile';
 
 const HERO = 'https://images.unsplash.com/photo-1774868701808-12c52546b346?auto=format&fit=crop&w=800&q=85';
@@ -419,6 +420,7 @@ export default function Home() {
       <Modules />
       <ServicesCarousel />
       <MatchSection />
+      <StoriesCarousel variant="home" className="py-14" />
       <HowItWorks />
       <ComboBanner />
     </>

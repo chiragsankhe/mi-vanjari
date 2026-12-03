@@ -1,3 +1,4 @@
+import { MatchDashboardCard } from '../../components/match/MatchPanel';
 import { useQuery } from '@tanstack/react-query';
 import { motion } from 'motion/react';
 import { Link, useSearchParams } from 'react-router-dom';
@@ -264,6 +265,7 @@ export default function MyProfile() {
             </div>
           ))}
         </div>
+        <MatchDashboardCard />
         <Completion p={p} />
         {p.familyContacts?.length > 0 && (
           <div className="mt-5">
